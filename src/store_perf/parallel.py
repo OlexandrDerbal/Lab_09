@@ -1,3 +1,5 @@
+import multiprocessing as mp
+from concurrent.futures import ProcessPoolExecutor
 from concurrent.futures import Executor, ThreadPoolExecutor
 from threading import Barrier, Lock, Thread
 from itertools import chain
@@ -40,3 +42,7 @@ def parallel(pool: Executor, rows: Catalog, n: int, op: str) -> int | list[int]:
     if op == "reprice":
         return list(chain.from_iterable(pool.map(reprice, parts)))
     raise ValueError(op)
+
+
+def processes(n: int) -> ProcessPoolExecutor:
+    return ProcessPoolExecutor(max_workers=n, mp_context=mp.get_context("spawn"))
